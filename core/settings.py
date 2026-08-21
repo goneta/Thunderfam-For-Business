@@ -76,6 +76,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "home.context_processors.posthog",
             ],
         },
     },
@@ -160,3 +161,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 LOGIN_REDIRECT_URL = '/'
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# PostHog analytics
+POSTHOG_API_KEY = os.getenv('POSTHOG_API_KEY', None)
+POSTHOG_HOST    = os.getenv('POSTHOG_HOST', 'https://eu.i.posthog.com')
